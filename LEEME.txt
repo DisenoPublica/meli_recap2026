@@ -1,0 +1,25 @@
+PR RECAP 2026 · Álbum de figuritas (sitio estático)
+
+SUBIR A NETLIFY
+Arrastrá la carpeta completa (la que tiene index.html) a app.netlify.com/drop,
+o subí este .zip descomprimido. No necesita build.
+
+QUÉ HAY ADENTRO
+index.html              la página
+assets/data.js          TODO el contenido: páginas, figuritas, geolocalizadores y textos de los pop-ups
+assets/app.js           la lógica (pegar figuritas, pop-ups, navegación)
+assets/styles.css       estilos
+assets/pages/*_A.webp   cada doble página exportada de Figma CON las figuritas
+assets/pages/*_B.webp   la misma página SIN las figuritas (los huecos)
+assets/fonts/           Nunito Sans (licencia OFL)
+
+CÓMO ACTUALIZAR UNA PÁGINA DESDE FIGMA
+1. Exportá el frame a 2x dos veces: con las figuritas (A) y ocultándolas (B).
+2. Reemplazá assets/pages/<pagina>_A.webp y _B.webp (mismo nombre).
+3. Si moviste una figurita, actualizá su "rect" [x, y, ancho, alto] en assets/data.js
+   (coordenadas del frame de 1440 x 1024, como las muestra Figma).
+
+NAVEGACIÓN
+Cada página tiene su dirección (#/ariel, #/envios, #/expansion, #/efecto, #/commerce,
+#/mp, #/unbranded, #/reco, #/cierre). Funcionan el botón Atrás del navegador,
+las flechas del teclado y el swipe en celular. El progreso queda guardado en el navegador.

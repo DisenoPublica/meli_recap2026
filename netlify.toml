@@ -1,7 +1,18 @@
 [build]
   publish = "."
 
+# el HTML siempre se pide de nuevo, así nunca queda mezclado con archivos viejos
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# los assets llevan la versión en el nombre (v3), se pueden cachear tranquilos
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=31536000, immutable"

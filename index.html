@@ -8,12 +8,17 @@
 <meta name="theme-color" content="#EDEDED">
 <link rel="preload" href="assets/fonts/nunito-sans-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23FFE600%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2730%27 text-anchor=%27middle%27 fill=%27%232D3277%27%3E26%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/mesa.webp" as="image">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <div id="blur-bg" aria-hidden="true"></div>
   <div id="viewport">
+    <div id="scene">
+    <img id="photo" src="assets/mesa.webp" alt="" aria-hidden="true">
     <div id="stage" aria-live="polite">
       <div id="pages"></div>
+    </div>
 
       <nav id="nav" aria-label="Navegación del álbum">
         <button class="nav-btn ghost" id="btn-indice" type="button">Índice</button>

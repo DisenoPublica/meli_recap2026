@@ -12,6 +12,13 @@ assets/styles.css       estilos
 assets/pages/*_A.webp   cada doble página exportada de Figma CON las figuritas
 assets/pages/*_B.webp   la misma página SIN las figuritas (los huecos)
 assets/fonts/           Nunito Sans (licencia OFL)
+assets/mesa.webp        foto de fondo (mesa, álbum amarillo, camioneta, repartidor)
+
+EL FONDO
+Las páginas de Figma se "imprimen" sobre las hojas blancas de la foto: el blanco de cada
+página se vuelve transparente, así se ve el papel real de la foto debajo.
+Si cambiás la foto, ajustá en assets/app.js la variable PAGE (x, y, ancho y alto de las
+hojas blancas dentro de la foto, en píxeles de la imagen recortada de 1632 x 913).
 
 CÓMO ACTUALIZAR UNA PÁGINA DESDE FIGMA
 1. Exportá el frame a 2x dos veces: con las figuritas (A) y ocultándolas (B).

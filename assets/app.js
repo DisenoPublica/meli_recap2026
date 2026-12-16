@@ -9,7 +9,16 @@
   PAGES.forEach(function (p) { BY_ID[p.id] = p; });
 
   var $ = function (s) { return document.querySelector(s); };
-  var stage = $('#stage'), pagesEl = $('#pages');
+  var scene = $('#scene'), stage = $('#stage'), pagesEl = $('#pages');
+  /* La foto de la mesa (1632 × 913) es la escena. Las hojas blancas del álbum de la foto
+     ocupan PAGE; el contenido de Figma (zona interior 88..1352 × 88..936 del frame 1440 × 1024)
+     se escala para caer justo encima. */
+  var SW = 1632, SH = 913;
+  var PAGE = { x: 201, y: 155, w: 910, h: 654 };
+  var BS = PAGE.w / 1264;
+  var OX = PAGE.x - 88 * BS, OY = PAGE.y + (PAGE.h - 848 * BS) / 2 - 88 * BS;
+  stage.style.transform = 'translate(' + OX + 'px,' + OY + 'px) scale(' + BS + ')';
+  var sceneScale = 1;
   var promptEl = $('#prompt'), popEl = $('#pop'), toastEl = $('#toast');
   var scale = 1;
 
@@ -37,12 +46,10 @@
   /* ---------------- escala del escenario ---------------- */
   function fit() {
     var vw = window.innerWidth, vh = window.innerHeight;
-    // recortamos un poco del margen gris de arriba para aprovechar la pantalla
-    var top = 40, usedH = H - top;
-    scale = Math.min(vw / W, vh / usedH);
-    var x = (vw - W * scale) / 2;
-    var y = (vh - usedH * scale) / 2 - top * scale;
-    stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+    sceneScale = Math.min(vw / SW, vh / SH);
+    var x = (vw - SW * sceneScale) / 2, y = (vh - SH * sceneScale) / 2;
+    scene.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sceneScale + ')';
+    scale = sceneScale * BS;
     var portrait = vh > vw * 1.15 && vw < 900;
     $('#rotate-hint').hidden = !portrait || sessionStorageGet('rot-ok');
   }
@@ -50,6 +57,11 @@
   window.addEventListener('resize', fit);
   $('#rotate-ok').addEventListener('click', function () { try { sessionStorage.setItem('rot-ok', '1'); } catch (e) {} $('#rotate-hint').hidden = true; });
 
+  function toScene(el) {
+    var r = el.getBoundingClientRect(), s = scene.getBoundingClientRect();
+    return { x: (r.left - s.left) / sceneScale, y: (r.top - s.top) / sceneScale, w: r.width / sceneScale, h: r.height / sceneScale };
+  }
+  function stageToScene(x, y, w, h) { return { x: OX + x * BS, y: OY + y * BS, w: w * BS, h: h * BS }; }
   function toStage(el) {
     var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
     return { x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale };
@@ -354,27 +366,32 @@
 
   function fly(id, srcEl) {
     var it = ITEMS[id], s = it.item;
-    var from = toStage(srcEl);
+    var from = toScene(srcEl);
     var target, f = el('div', 'flyer');
     if (it.kind === 'pin') {
       var pe = pinEl(id);
-      var pr = pe ? toStage(pe) : { x: 700, y: 500, w: 54, h: 54 };
-      target = { x: pr.x + pr.w / 2 - 80, y: pr.y + pr.h / 2 - 107, w: 160, h: 214, shrink: true };
+      var pr = pe ? toScene(pe) : { x: 650, y: 450, w: 40, h: 40 };
+      var tw = 160 * BS, th = 214 * BS;
+      target = { x: pr.x + pr.w / 2 - tw / 2, y: pr.y + pr.h / 2 - th / 2, w: tw, h: th, shrink: true };
       f.innerHTML = makerSticker('pin', s);
+      f.style.width = '160px'; f.style.height = '214px';
     } else {
       var r = s.html ? s.rect : padR(s.rect);
-      target = { x: r[0], y: r[1], w: r[2], h: r[3] };
-      if (s.html) f.innerHTML = makerSticker('html', s);
-      else { cropBg(f, it.page.A, r[0], r[1]); f.style.boxShadow = 'none'; }
+      target = stageToScene(r[0], r[1], r[2], r[3]);
+      if (s.html) { f.innerHTML = makerSticker('html', s); f.style.width = r[2] + 'px'; f.style.height = r[3] + 'px'; }
+      else { cropBg(f, it.page.A, r[0], r[1], BS); f.style.boxShadow = 'none'; f.style.width = target.w + 'px'; f.style.height = target.h + 'px'; }
     }
-    place(f, target.x, target.y, target.w, target.h);
+    // los stickers HTML se dibujan a tamaño 1440 y se escalan
+    var inner = (it.kind === 'pin' || s.html) ? BS : 1;
+    place(f, target.x, target.y);
     f.style.transformOrigin = '0 0';
-    stage.appendChild(f);
+    scene.appendChild(f);
     srcEl.style.visibility = 'hidden';
     var k = from.w / target.w;
-    var start = 'translate(' + (from.x - target.x) + 'px,' + (from.y - target.y) + 'px) scale(' + k + ') rotate(-3deg)';
-    var mid = 'translate(' + ((from.x - target.x) * 0.4) + 'px,' + ((from.y - target.y) * 0.4 - 60) + 'px) scale(' + ((k + 1) / 2 * 1.08) + ') rotate(4deg)';
-    var end = target.shrink ? 'translate(' + (target.w * 0.45) + 'px,' + (target.h * 0.45) + 'px) scale(.1)' : 'translate(0,0) scale(1) rotate(0)';
+    var sc = function (v) { return 'scale(' + (v * inner) + ')'; };
+    var start = 'translate(' + (from.x - target.x) + 'px,' + (from.y - target.y) + 'px) ' + sc(k) + ' rotate(-3deg)';
+    var mid = 'translate(' + ((from.x - target.x) * 0.4) + 'px,' + ((from.y - target.y) * 0.4 - 50) + 'px) ' + sc((k + 1) / 2 * 1.08) + ' rotate(4deg)';
+    var end = target.shrink ? 'translate(' + (target.w * 0.45) + 'px,' + (target.h * 0.45) + 'px) ' + sc(.1) : 'translate(0,0) ' + sc(1) + ' rotate(0)';
     return new Promise(function (res) {
       var anim = f.animate ? f.animate([{ transform: start }, { transform: mid, offset: .55 }, { transform: end, opacity: target.shrink ? 0 : 1 }],
         { duration: 720, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' }) : null;
@@ -421,11 +438,11 @@
     (pop.items || []).forEach(function (t) { ul.appendChild(el('li', null, t)); });
     popEl.hidden = false;
     popEl.style.animation = 'none'; void popEl.offsetWidth; popEl.style.animation = '';
-    var a = toStage(anchorEl), pw = 380, ph = popEl.offsetHeight, gap = 18;
+    var a = toScene(anchorEl), pw = 380, ph = popEl.offsetHeight, gap = 18;
     var x = a.x + a.w + gap, side = 'left';
-    if (x + pw > W - 24) { x = a.x - pw - gap; side = 'right'; }
-    if (x < 24) { x = Math.max(24, Math.min(W - pw - 24, a.x + a.w / 2 - pw / 2)); }
-    var y = Math.max(60, Math.min(950 - ph, a.y + a.h / 2 - ph / 2));
+    if (x + pw > SW - 24) { x = a.x - pw - gap; side = 'right'; }
+    if (x < 24) { x = Math.max(24, Math.min(SW - pw - 24, a.x + a.w / 2 - pw / 2)); }
+    var y = Math.max(20, Math.min(SH - 20 - ph, a.y + a.h / 2 - ph / 2));
     place(popEl, x, y);
     popEl.style.setProperty('--ox', side === 'left' ? '0%' : '100%');
     popEl.style.setProperty('--oy', Math.max(0, Math.min(100, ((a.y + a.h / 2 - y) / ph) * 100)) + '%');
@@ -457,7 +474,7 @@
       p.style.animationDelay = (Math.random() * .5) + 's';
       c.appendChild(p);
     }
-    stage.appendChild(c);
+    scene.appendChild(c);
     setTimeout(function () { c.remove(); }, 4000);
   }
 

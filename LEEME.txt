@@ -1,37 +1,23 @@
-PR RECAP 2026 · Álbum de figuritas (sitio estático)
+PR RECAP 2026 · Álbum de figuritas (v4)
 
-SUBIR A NETLIFY
-Arrastrá la carpeta completa (la que tiene index.html) a app.netlify.com/drop,
-o subí este .zip descomprimido. No necesita build.
+SUBIR A NETLIFY: arrastrá la carpeta completa a app.netlify.com/drop (sin build).
+Subí siempre la carpeta entera, no archivos sueltos.
 
-QUÉ HAY ADENTRO
-index.html              la página
-assets/data.v3.js       TODO el contenido: páginas, figuritas, geolocalizadores y textos de los pop-ups
-assets/app.v3.js        la lógica (pegar figuritas, pop-ups, navegación)
-assets/styles.v3.css    estilos
-assets/pages-v3/*_A.webp   cada doble página exportada de Figma CON las figuritas
-assets/pages-v3/*_B.webp   la misma página SIN las figuritas (los huecos)
-assets/fonts/           Nunito Sans (licencia OFL)
-assets/mesa-v3.webp     foto de fondo (mesa, álbum amarillo, camioneta, repartidor)
+CÓMO FUNCIONA
+- Índice: las 7 figuritas se pegan solas; al tocar una vas a su sección.
+- Cada doble página arranca con los huecos vacíos (frame A). Al tocar un hueco
+  se pega la figurita (frame B). Pasando el cursor por una figurita pegada
+  aparecen sus contenedores amarillos (frame C).
+- Esquinas inferiores de la hoja: avanzar / retroceder. Botón Índice abajo.
+- 4 · Efecto MeLi: el gráfico de 100 puntos se completa al entrar.
+- 5 · Commerce: botón ROAD SHOW pasa de 5B a 5C (tocá el título Road Show para volver).
+- 6 · Mercado Pago: la flecha bajo la figurita de Lía pasa a Inteligencia Colectiva.
+- El progreso queda guardado en el navegador.
 
-EL FONDO
-Las páginas de Figma se "imprimen" sobre las hojas blancas de la foto: el blanco de cada
-página se vuelve transparente, así se ve el papel real de la foto debajo.
-Si cambiás la foto, ajustá en assets/app.v3.js la variable PAGE (x, y, ancho y alto de las
-hojas blancas dentro de la foto, en píxeles de la imagen recortada de 1632 x 913).
-
-CÓMO ACTUALIZAR UNA PÁGINA DESDE FIGMA
-1. Exportá el frame a 2x dos veces: con las figuritas (A) y ocultándolas (B).
-2. Reemplazá assets/pages-v3/<pagina>_A.webp y _B.webp (mismo nombre).
-3. Si moviste una figurita, actualizá su "rect" [x, y, ancho, alto] en assets/data.v3.js
-   (coordenadas del frame de 1440 x 1024, como las muestra Figma).
-
-NAVEGACIÓN
-Cada página tiene su dirección (#/ariel, #/envios, #/expansion, #/efecto, #/commerce,
-#/mp, #/unbranded, #/reco, #/cierre). Funcionan el botón Atrás del navegador,
-las flechas del teclado y el swipe en celular. El progreso queda guardado en el navegador.
-
-IMPORTANTE AL ACTUALIZAR
-Los archivos llevan la versión en el nombre (v3) para que el navegador no mezcle
-versiones viejas con nuevas. Si cambiás algo, subí SIEMPRE la carpeta completa
-(no archivos sueltos) y, si hace falta, renombrá v3 -> v4 en index.html.
+ARCHIVOS
+assets/p-v4/<pagina>_base.webp   hoja con huecos
+assets/p-v4/<pagina>_sN.webp     figurita N
+assets/p-v4/<pagina>_g_*.webp    contenedores amarillos
+assets/p-v4/<pagina>_alt.webp    estado alternativo (5C, 6C)
+assets/meta.v4.js                posiciones (coordenadas de Figma)
+assets/app.v4.js                 interacciones

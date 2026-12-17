@@ -5,74 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PR Recap 2026 · Álbum de figuritas</title>
 <meta name="description" content="PR Recap 2026 de Mercado Libre y Mercado Pago: un álbum de figuritas interactivo.">
-<meta name="theme-color" content="#EDEDED">
-<link rel="preload" href="assets/fonts/nunito-sans-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23FFE600%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2730%27 text-anchor=%27middle%27 fill=%27%232D3277%27%3E26%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="assets/mesa-v3.webp" as="image">
-<link rel="stylesheet" href="assets/styles.v3.css">
+<link rel="preload" href="assets/mesa-v4.webp" as="image">
+<link rel="preload" href="assets/p-v4/idx_base.webp" as="image">
+<link rel="stylesheet" href="assets/styles.v4.css">
 </head>
 <body>
   <div id="blur-bg" aria-hidden="true"></div>
   <div id="viewport">
     <div id="scene">
-    <img id="photo" src="assets/mesa-v3.webp" alt="" aria-hidden="true">
-    <div id="stage" aria-live="polite">
-      <div id="pages"></div>
-    </div>
-
-      <nav id="nav" aria-label="Navegación del álbum">
-        <button class="nav-btn ghost" id="btn-indice" type="button">Índice</button>
-        <button class="nav-btn ghost" id="btn-prev" type="button" aria-label="Página anterior">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Anterior</span>
+      <img id="photo" src="assets/mesa-v4.webp" alt="" aria-hidden="true">
+      <div id="book">
+        <div id="pages"></div>
+        <button class="corner left" id="prev" type="button" aria-label="Página anterior"><span></span></button>
+        <button class="corner right" id="next" type="button" aria-label="Página siguiente"><span></span></button>
+      </div>
+      <nav id="bar">
+        <button type="button" id="btn-index" class="pill">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z" fill="currentColor"/></svg>
+          Índice
         </button>
-        <div class="nav-mid">
-          <span id="nav-title">Índice</span>
-          <span class="nav-progress"><i id="nav-bar"></i></span>
-          <span id="nav-count">0 / 0 figuritas</span>
-        </div>
-        <button class="nav-btn primary" id="btn-next" type="button" aria-label="Página siguiente">
-          <span id="btn-next-label">Siguiente</span>
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+        <span id="where"></span>
       </nav>
-
-      <!-- Pedido de "poné la figurita" -->
-      <div id="prompt" class="layer" hidden>
-        <div class="prompt-card" role="dialog" aria-modal="true" aria-labelledby="prompt-title">
-          <p class="prompt-kicker" id="prompt-kicker">¡Figurita nueva!</p>
-          <h2 id="prompt-title">Poné la figurita</h2>
-          <div id="prompt-stickers" class="prompt-stickers"></div>
-          <p class="prompt-text" id="prompt-text">Pegala en su lugar del álbum para ver los datos.</p>
-          <div class="prompt-actions">
-            <button type="button" class="nav-btn ghost" id="prompt-cancel">Después</button>
-            <button type="button" class="nav-btn yellow" id="prompt-ok">Pegar figurita</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pop-up de datos -->
-      <div id="pop" class="pop" role="dialog" aria-modal="false" hidden>
-        <button type="button" class="pop-close" id="pop-close" aria-label="Cerrar">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-        </button>
-        <span class="pop-tag" id="pop-tag"></span>
-        <div class="pop-big" id="pop-big"></div>
-        <p class="pop-biglabel" id="pop-biglabel"></p>
-        <ul class="pop-list" id="pop-list"></ul>
-      </div>
-
-      <div id="toast" class="toast" hidden></div>
     </div>
   </div>
-
-  <div id="rotate-hint" hidden>
-    <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="14" y="6" width="20" height="36" rx="4" fill="none" stroke="#2D3277" stroke-width="3"/><path d="M40 30a14 14 0 0 1-12 10" fill="none" stroke="#2D3277" stroke-width="3" stroke-linecap="round"/><path d="M26 38l2 2-2 3" fill="none" stroke="#2D3277" stroke-width="3" stroke-linecap="round"/></svg>
-    <p>Girá el celular para ver el álbum completo</p>
-    <button type="button" class="nav-btn yellow" id="rotate-ok">Seguir así</button>
-  </div>
-
-  <script src="assets/data.v3.js"></script>
-  <script src="assets/app.v3.js"></script>
+  <script src="assets/meta.v4.js"></script>
+  <script src="assets/app.v4.js"></script>
 </body>
 </html>

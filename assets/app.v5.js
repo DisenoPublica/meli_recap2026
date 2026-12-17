@@ -4,7 +4,7 @@
   function U(n) { return window.IMGS[n]; }
   var SW = 1632, SH = 918;
   // hojas blancas de la foto: el lomo cae en x = 810
-  var PAGE = { x: 270, y: 70, w: 1080, h: 776 };
+  var PAGE = { x: 255, y: 77, w: 1116, h: 761 };
   var BS = PAGE.w / 1264, BX = PAGE.x, BY = PAGE.y + (PAGE.h - 848 * BS) / 2;
   var TURN = 1150, EASE = 'cubic-bezier(.45,.05,.25,1)';
 
@@ -16,7 +16,8 @@
     p1: { s0: ['t_prensa', 't_duplico'], s1: ['t_anuncio'] },
     p2: { s0: ['t_titulos'], s2: ['t_q2'] },
     p3: { s0: ['t_mendozaTip'], s1: ['t_cordobaTip'], s2: ['t_escobarTip'] },
-    p6: { s1: ['t_licencia'], s5: ['t_amplificaron'], s2: ['t_sentiment', 't_asistente'], s3: ['t_fixture41'] }
+    p6: { s1: ['t_licencia'], s5: ['t_amplificaron'], s2: ['t_sentiment', 't_asistente'], s3: ['t_fixture41'] },
+    p7: { s0: ['t_g1'], s1: ['t_g2'], s4: ['t_g3'] }
   };
   // geolocalizadores del mapa de envíos (centro del pin en coordenadas de Figma)
   var PINS = { p2: [
@@ -29,8 +30,12 @@
   var scene = $('#scene'), book = $('#book'), pagesEl = $('#pages');
   book.style.transform = 'translate(' + BX + 'px,' + BY + 'px) scale(' + BS + ')';
   function fit() {
-    var vw = innerWidth, vh = innerHeight, s = Math.min(vw / SW, vh / SH);
-    scene.style.transform = 'translate(' + (vw - SW * s) / 2 + 'px,' + (vh - SH * s) / 2 + 'px) scale(' + s + ')';
+    var vw = innerWidth, vh = innerHeight;
+    var s = Math.max(vw / SW, vh / SH);
+    var bw = 1220, bh = 860;                 // libro + botones
+    s = Math.min(s, vw / bw, vh / bh);
+    var cx = 813, cy = 458;                  // centro del libro en la foto
+    scene.style.transform = 'translate(' + (vw / 2 - cx * s) + 'px,' + (vh / 2 - cy * s) + 'px) scale(' + s + ')';
   }
   addEventListener('resize', fit); fit();
 
@@ -69,7 +74,7 @@
       var i = s.slice(1), slotName = 'slot' + i, tipNames = (TIPS[key] || {})[s] || [];
       var slot = m[slotName] ? img(key, slotName, 'slot') : null;
       var st = img(key, s, 'stk'); pg._stk[s] = st;
-      if (has(key, s)) { st.classList.add('on'); if (slot) slot.style.opacity = '0'; }
+      if (has(key, s)) { st.classList.add('on'); if (slot) slot.style.opacity = '0'; tipNames.forEach(function (tn) { pg._tips[tn] && pg._tips[tn].classList.add('show', 'still'); }); }
       if (slot) pg.appendChild(slot);
       pg.appendChild(st);
 
@@ -85,13 +90,7 @@
 
       var area = slot && !has(key, s) ? m[slotName] : m[s];
       var hit = pos(el('button', 'hit'), area); hit.type = 'button'; hit.dataset.s = s;
-      var hideT = null;
-      function showTips(v) {
-        clearTimeout(hideT);
-        if (v) { tipNames.forEach(function (tn) { pg._tips[tn] && pg._tips[tn].classList.add('show'); }); st.classList.add('lift'); }
-        else hideT = setTimeout(function () { tipNames.forEach(function (tn) { pg._tips[tn] && pg._tips[tn].classList.remove('show'); }); st.classList.remove('lift'); }, 140);
-      }
-      tipNames.forEach(function (tn) { var t = pg._tips[tn]; if (!t) return; t.addEventListener('mouseenter', function () { showTips(true); }); t.addEventListener('mouseleave', function () { showTips(false); }); });
+      function showTips() { tipNames.forEach(function (tn, j) { var t = pg._tips[tn]; if (t) setTimeout(function () { t.classList.add('show'); }, j * 180); }); }
       function paint() {
         var on = has(key, s); hit.classList.toggle('empty', !on);
         hit.setAttribute('aria-label', on ? 'Figurita pegada' : 'Pegar figurita');
@@ -103,20 +102,18 @@
           got[key + ':' + s] = 1; save(); paint();
           paste(st, slot);
           if (key === 'p6' && s === 's0') refreshHot(pg);
-          if (tipNames.length) later(function () { showTips(true); later(function () { if (!hit.matches(':hover')) showTips(false); }, 1700); }, 820);
-        } else if (tipNames.length) {
-          var open = pg._tips[tipNames[0]].classList.contains('show'); showTips(!open);
+          if (tipNames.length) later(showTips, 760);
         }
       });
-      hit.addEventListener('mouseenter', function () { if (has(key, s)) showTips(true); });
-      hit.addEventListener('mouseleave', function () { showTips(false); });
+      hit.addEventListener('mouseenter', function () { if (has(key, s)) st.classList.add('lift'); });
+      hit.addEventListener('mouseleave', function () { st.classList.remove('lift'); });
       pg.appendChild(hit);
     });
 
     if (PINS[key]) buildPins(pg, key);
     if (key === 'p3') buildVerMas(pg, m);
     if (key === 'p4') buildDots(pg);
-    if (key === 'p5') buildSwap(pg, 'p5', 'l_pilotos', 'l_road', [1148, 867, 156, 31], [764, 619, 156, 31], ['s2'], 'Ver Road Show');
+    if (key === 'p5') buildSwap(pg, 'p5', 'l_pilotos', 'l_road', [964, 871, 144, 51], [764, 619, 156, 31], ['s2'], 'Ver Road Show');
     if (key === 'p6') buildSwap(pg, 'p6', 'l_aprender', 'l_ic', [538, 871, 38, 38], [537, 871, 38, 38], ['s0'], 'Ver Inteligencia Colectiva', 's0');
     return pg;
   }
@@ -128,7 +125,7 @@
       { opacity: 0, transform: 'translate(0,-16px) scale(1.035) rotate(-1.4deg)', filter: 'drop-shadow(0 26px 22px rgba(40,30,10,.30))' },
       { opacity: 1, transform: 'translate(0,-4px) scale(1.012) rotate(-.4deg)', filter: 'drop-shadow(0 14px 14px rgba(40,30,10,.22))', offset: .45 },
       { opacity: 1, transform: 'translate(0,1px) scale(.998) rotate(.1deg)', filter: 'drop-shadow(0 3px 4px rgba(40,30,10,.12))', offset: .78 },
-      { opacity: 1, transform: 'none', filter: 'drop-shadow(0 0 0 rgba(40,30,10,0))' }
+      { opacity: 1, transform: 'none', filter: 'drop-shadow(0 3px 6px rgba(40,30,10,.14))' }
     ], { duration: 900, easing: 'cubic-bezier(.22,.8,.3,1)' });
     if (slot) { if (slot.animate) slot.animate([{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: 0 }], { duration: 700, easing: 'ease-out', fill: 'forwards' }); slot.style.opacity = '0'; }
   }
@@ -146,15 +143,17 @@
       t.style.clipPath = 'inset(' + (fromT ? '0 0 100% 0' : '100% 0 0 0') + ')';
       if (!fromL && !fromT) t.style.clipPath = 'inset(100% 0 0 0)';
       var b = el('button', 'pin'); b.type = 'button'; b.style.left = (p.x - O) + 'px'; b.style.top = (p.y - O) + 'px'; b.setAttribute('aria-label', p.n);
-      var hideT;
+      var hideT, fixedKey = key + ':pin:' + p.t;
       function show(v) {
         clearTimeout(hideT);
+        if (!v && got[fixedKey]) return;
         if (v) { t.classList.add('show'); t.style.clipPath = 'inset(-30px -30px -30px -30px)'; b.classList.add('active'); }
         else hideT = setTimeout(function () { t.classList.remove('show'); t.style.clipPath = 'inset(' + (fromT ? '0 0 100% 0' : '100% 0 0 0') + ')'; b.classList.remove('active'); }, 160);
       }
       b.addEventListener('mouseenter', function () { show(true); });
       b.addEventListener('mouseleave', function () { show(false); });
-      b.addEventListener('click', function () { show(!t.classList.contains('show')); });
+      b.addEventListener('click', function () { got[fixedKey] = 1; save(); show(true); });
+      if (got[fixedKey]) { t.style.transition = 'none'; show(true); }
       pg.appendChild(b);
     });
   }
@@ -162,10 +161,11 @@
   /* Expansión logística: botón "Ver más" abre el contenedor blanco */
   function buildVerMas(pg, m) {
     var panel = img('p3', 'l_panel', 'panel'), vm = img('p3', 'l_vermas', 'vermas');
-    var b = pos(el('button', 'hot'), m.l_vermas); b.type = 'button'; b.setAttribute('aria-label', 'Ver más');
-    function open(v) { panel.classList.toggle('show', v); vm.classList.toggle('hide', v); b.hidden = v; }
+    vm.classList.add('halo');
+    var b = pos(el('button', 'hot nohalo'), m.l_vermas); b.type = 'button'; b.setAttribute('aria-label', 'Ver más');
+    function open(v) { panel.classList.toggle('show', v); vm.classList.toggle('hide', v); b.hidden = v; if (v) { got['p3:vermas'] = 1; save(); } }
     b.addEventListener('click', function () { open(true); });
-    panel.addEventListener('click', function () { open(false); });
+    if (got['p3:vermas']) { panel.style.transition = 'none'; open(true); }
     pg.appendChild(panel); pg.appendChild(vm); pg.appendChild(b);
   }
 
@@ -188,6 +188,7 @@
   /* cambio de bloque (Road Show / Inteligencia Colectiva) */
   function buildSwap(pg, key, a, b, onR, offR, hideStk, label, needs) {
     var la = img(key, a, 'layer'), lb = img(key, b, 'layer off');
+    if (key === 'p5') { la.classList.add('halo-road'); }
     pg.appendChild(la); pg.appendChild(lb);
     var on = pos(el('button', 'hot'), onR); on.type = 'button'; on.setAttribute('aria-label', label); on.dataset.role = 'on';
     var off = pos(el('button', 'hot'), offR); off.type = 'button'; off.setAttribute('aria-label', 'Volver'); off.dataset.role = 'off'; off.hidden = true;
@@ -237,18 +238,21 @@
   /* ------------------------------------------------------------ pase de hoja */
   function snapshot(pg) {
     var c = pg.cloneNode(true); c.querySelectorAll('button').forEach(function (b) { b.remove(); });
-    c.querySelectorAll('.tip.show,.panel.show').forEach(function (t) { t.classList.remove('show'); });
+    c.querySelectorAll('.tip,.panel,.stk,.layer,.slot').forEach(function (t) { t.style.transition = 'none'; });
+    c.querySelectorAll('.dots i').forEach(function (d) { d.style.transition = 'none'; });
     return c;
   }
   function turn(oldPg, newPg, dir) {
     busy = true;
     var fwd = dir > 0;
     pagesEl.insertBefore(newPg, oldPg);                     // la nueva queda debajo
+    newPg.classList.add('still-all'); oldPg.classList.add('still-all');
     oldPg.style.clipPath = fwd ? 'inset(0 50% 0 0)' : 'inset(0 0 0 50%)';  // queda la mitad que no gira
     var leaf = el('div', 'leaf ' + (fwd ? 'fwd' : 'bwd'));
     var front = el('div', 'face front'), back = el('div', 'face back');
     var f = snapshot(oldPg); f.style.clipPath = ''; f.style.left = fwd ? '-632px' : '0';
     var b = snapshot(newPg); b.style.left = fwd ? '0' : '-632px';
+    newPg.classList.add('arriving');
     front.appendChild(f); back.appendChild(b);
     var fs = el('div', 'shade'), bs = el('div', 'shade'); front.appendChild(fs); back.appendChild(bs);
     leaf.appendChild(front); leaf.appendChild(back);
@@ -260,12 +264,14 @@
       { transform: 'rotateY(' + (sign * 90) + 'deg) translateZ(12px)', offset: .5 },
       { transform: 'rotateY(' + (sign * 180) + 'deg) translateZ(0)' }
     ], o);
+    front.animate([{ visibility: 'visible' }, { visibility: 'visible', offset: .499 }, { visibility: 'hidden', offset: .5 }, { visibility: 'hidden' }], o);
+    back.animate([{ visibility: 'hidden' }, { visibility: 'hidden', offset: .499 }, { visibility: 'visible', offset: .5 }, { visibility: 'visible' }], o);
     fs.animate([{ opacity: 0 }, { opacity: .9, offset: .5 }, { opacity: .9 }], o);
     bs.animate([{ opacity: .9 }, { opacity: .9, offset: .5 }, { opacity: 0 }], o);
     castUnder.animate([{ opacity: 0 }, { opacity: 1, offset: .45 }, { opacity: 0, offset: .7 }, { opacity: 0 }], o);
     castOver.animate([{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1, offset: .62 }, { opacity: 0 }], o);
     setTimeout(function () {
-      oldPg.remove(); leaf.remove(); castUnder.remove(); castOver.remove(); busy = false; enter(newPg);
+      oldPg.remove(); leaf.remove(); castUnder.remove(); castOver.remove(); newPg.classList.remove('still-all'); newPg.classList.remove('arriving'); newPg.classList.add('arrived'); busy = false; enter(newPg);
     }, TURN + 30);
   }
 

@@ -1,23 +1,9 @@
-PR RECAP 2026 · Álbum de figuritas (v4)
+PR RECAP 2026 · Álbum de figuritas (v5)
 
-SUBIR A NETLIFY: arrastrá la carpeta completa a app.netlify.com/drop (sin build).
-Subí siempre la carpeta entera, no archivos sueltos.
+SUBIR A NETLIFY: arrastrá la carpeta completa a app.netlify.com/drop. Sin build.
 
-CÓMO FUNCIONA
-- Índice: las 7 figuritas se pegan solas; al tocar una vas a su sección.
-- Cada doble página arranca con los huecos vacíos (frame A). Al tocar un hueco
-  se pega la figurita (frame B). Pasando el cursor por una figurita pegada
-  aparecen sus contenedores amarillos (frame C).
-- Esquinas inferiores de la hoja: avanzar / retroceder. Botón Índice abajo.
-- 4 · Efecto MeLi: el gráfico de 100 puntos se completa al entrar.
-- 5 · Commerce: botón ROAD SHOW pasa de 5B a 5C (tocá el título Road Show para volver).
-- 6 · Mercado Pago: la flecha bajo la figurita de Lía pasa a Inteligencia Colectiva.
-- El progreso queda guardado en el navegador.
-
-ARCHIVOS
-assets/p-v4/<pagina>_base.webp   hoja con huecos
-assets/p-v4/<pagina>_sN.webp     figurita N
-assets/p-v4/<pagina>_g_*.webp    contenedores amarillos
-assets/p-v4/<pagina>_alt.webp    estado alternativo (5C, 6C)
-assets/meta.v4.js                posiciones (coordenadas de Figma)
-assets/app.v4.js                 interacciones
+- Cada figurita, hueco, contenedor y bloque es una pieza separada exportada de las capas de Figma
+  (todas juntas en assets/imgs.v5.js para que el repo tenga pocos archivos).
+- Posiciones en assets/meta.v5.js (coordenadas del frame de Figma 1440x1024).
+- Qué contenedor abre cada figurita: objeto TIPS en assets/app.v5.js.
+- Fondo: assets/mesa-v5.webp. Posición de las hojas sobre la foto: PAGE en app.v5.js.

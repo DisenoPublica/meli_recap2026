@@ -225,7 +225,7 @@
     tA.addEventListener('click', function () { tab(false); });
     tI.addEventListener('click', function () { tab(true); });
     tA.classList.toggle('cur', !ic); tI.classList.toggle('cur', ic);
-    sticker(pg, pg, 'p4', 's14', []);
+    sticker(pg, pg, 'p4', 's14', ['t14']);
     sticker(pg, pg, 'p4', 's15', ['t15']);
     sticker(pg, pg, 'p4', 's16', ['t16']);
     var mago = img('p4', 'mago', 'mago', pg);

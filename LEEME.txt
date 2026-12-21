@@ -1,9 +1,10 @@
-PR RECAP 2026 · Álbum de figuritas (v7)
+PR RECAP 2026 · Álbum de figuritas (v9)
 
-SUBIR A NETLIFY: arrastrá la carpeta completa a app.netlify.com/drop. Sin build.
+SUBIR: borrá del repo los archivos viejos (v8) y subí todo el contenido de esta carpeta. Sin build.
+La primera vez, recargá con Ctrl+Shift+R.
 
-- Cada figurita, hueco, contenedor y bloque es una pieza separada exportada de las capas de Figma
-  (todas juntas en assets/imgs.v7.js para que el repo tenga pocos archivos).
-- Posiciones en assets/meta.v7.js (coordenadas del frame de Figma 1440x1024).
-- Qué contenedor abre cada figurita: objeto TIPS en assets/app.v7.js.
-- Fondo: assets/mesa-v7.webp. Posición de las hojas sobre la foto: PAGE en app.v7.js.
+- Cada figurita, contenedor, botón y bloque es una pieza separada exportada de las capas del Figma
+  "MLA_PR RECAP_v2" (todas juntas en assets/imgs.v9.js para que el repo tenga pocos archivos).
+- Posiciones en assets/meta.v9.js (coordenadas de la doble página, 1264 x 848).
+- Qué contenedor abre cada figurita: llamadas a sticker(...) en assets/app.v9.js.
+- El progreso se guarda en el navegador; "Volver a empezar" (última página) lo borra.

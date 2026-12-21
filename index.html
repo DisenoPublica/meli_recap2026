@@ -3,22 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE600">
 <title>PR Recap 2026 · Álbum de figuritas</title>
 <meta name="description" content="PR Recap 2026 de Mercado Libre y Mercado Pago: un álbum de figuritas interactivo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23FFE600%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2730%27 text-anchor=%27middle%27 fill=%27%232D3277%27%3E26%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="assets/mesa-v7.webp" as="image">
-<link rel="stylesheet" href="assets/styles.v7.css">
+<link rel="preload" href="assets/mesa-v9.webp" as="image">
+<link rel="stylesheet" href="assets/styles.v9.css">
 </head>
 <body>
-  <div id="blur-bg" aria-hidden="true"></div>
+  <div id="loader" aria-live="polite"><div><i></i>Preparando el álbum…</div></div>
+  <div id="rotate" role="alertdialog" aria-label="Girá el celular">
+    <div class="phone" aria-hidden="true"></div>
+    <b>Girá tu celular</b>
+    <p>El álbum se disfruta en horizontal. Poné el teléfono de costado para verlo completo.</p>
+  </div>
   <div id="viewport">
     <div id="scene">
-      <img id="photo" src="assets/mesa-v7.webp" alt="" aria-hidden="true">
+      <img id="photo" src="assets/mesa-v9.webp" alt="" aria-hidden="true">
       <div id="book">
         <div id="pages"></div>
         <div id="gutter" aria-hidden="true"></div>
-        <button class="corner left" id="prev" type="button" aria-label="Página anterior"><span></span><em>Anterior</em></button>
-        <button class="corner right" id="next" type="button" aria-label="Página siguiente"><span></span><em>Siguiente</em></button>
+        <button class="corner left" id="prev" type="button" aria-label="Página anterior"><span></span></button>
+        <button class="corner right" id="next" type="button" aria-label="Página siguiente"><span></span></button>
       </div>
       <nav id="bar">
         <button type="button" id="btn-index" class="pill">
@@ -29,8 +35,8 @@
       </nav>
     </div>
   </div>
-  <script src="assets/meta.v7.js"></script>
-  <script src="assets/imgs.v7.js"></script>
-  <script src="assets/app.v7.js"></script>
+  <script src="assets/meta.v9.js"></script>
+  <script src="assets/imgs.v9.js"></script>
+  <script src="assets/app.v9.js"></script>
 </body>
 </html>

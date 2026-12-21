@@ -1,7 +1,5 @@
 [build]
   publish = "."
-
-# sin caché largo: cada vez que subas una versión nueva, el navegador la toma
 [[headers]]
   for = "/*"
   [headers.values]

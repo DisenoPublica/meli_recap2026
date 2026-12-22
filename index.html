@@ -7,12 +7,12 @@
 <title>PR Recap 2026 · Álbum de figuritas</title>
 <meta name="description" content="PR Recap 2026 de Mercado Libre y Mercado Pago: un álbum de figuritas interactivo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23FFE600%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2730%27 text-anchor=%27middle%27 fill=%27%232D3277%27%3E26%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="assets/mesa-v22.webp" as="image">
-<link rel="preload" href="assets/intro-mesa-v22.webp" as="image">
-<link rel="preload" href="assets/intro-lejos-v22.webp" as="image">
-<link rel="preload" href="assets/intro-rayos0-v22.webp" as="image">
-<link rel="preload" href="assets/intro-rayos1-v22.webp" as="image">
-<link rel="stylesheet" href="assets/styles.v22.css">
+<link rel="preload" href="assets/mesa-v23.webp" as="image" media="(pointer: fine)">
+<link rel="preload" href="assets/intro-mesa-v23.webp" as="image" media="(pointer: fine)">
+<link rel="preload" href="assets/intro-lejos-v23.webp" as="image" media="(pointer: fine)">
+<link rel="preload" href="assets/intro-rayos0-v23.webp" as="image" media="(pointer: fine)">
+<link rel="preload" href="assets/intro-rayos1-v23.webp" as="image" media="(pointer: fine)">
+<link rel="stylesheet" href="assets/styles.v23.css">
 </head>
 <body>
   <script>
@@ -34,7 +34,8 @@
   <div id="viewport">
     <div id="scene">
       <div id="cam">
-      <img id="photo" src="assets/mesa-v22.webp" alt="" aria-hidden="true">
+      <img id="photo" alt="" aria-hidden="true">
+      <script>document.getElementById('photo').src = document.documentElement.classList.contains('phone') ? 'assets/mesa-cel-v23.webp' : 'assets/mesa-v23.webp';</script>
       <div id="book">
         <div id="pages"></div>
         <div id="gutter" aria-hidden="true"></div>
@@ -51,9 +52,9 @@
       </nav>
     </div>
   </div>
-  <script src="assets/meta.v22.js"></script>
-  <script src="assets/imgs.v22.js"></script>
-  <script src="assets/fx.v22.js"></script>
-  <script src="assets/app.v22.js"></script>
+  <script>
+    /* el celular baja imágenes más livianas; el resto es igual */
+    ['meta', document.documentElement.classList.contains('phone') ? 'imgs-cel' : 'imgs', 'fx', 'app'].forEach(function (n) { var s = document.createElement('script'); s.src = 'assets/' + n + '.v23.js'; s.async = false; document.body.appendChild(s); });
+  </script>
 </body>
 </html>

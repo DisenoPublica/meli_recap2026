@@ -1,10 +1,10 @@
-PR RECAP 2026 · Álbum de figuritas (v22)
+PR RECAP 2026 · Álbum de figuritas (v23)
 
 SUBIR: borrá del repo los archivos viejos (los de la versión anterior) y subí todo el contenido de esta carpeta. Sin build.
 La primera vez, recargá con Ctrl+Shift+R.
 
 - Cada figurita, contenedor, botón y bloque es una pieza separada exportada de las capas del Figma
-  "MLA_PR RECAP_v3" (todas juntas en assets/imgs.v22.js para que el repo tenga pocos archivos).
-- Posiciones en assets/meta.v22.js (coordenadas de la doble página, 1264 x 848).
-- Qué contenedor abre cada figurita: llamadas a sticker(...) en assets/app.v22.js.
+  "MLA_PR RECAP_v3" (todas juntas en assets/imgs.v23.js para que el repo tenga pocos archivos).
+- Posiciones en assets/meta.v23.js (coordenadas de la doble página, 1264 x 848).
+- Qué contenedor abre cada figurita: llamadas a sticker(...) en assets/app.v23.js.
 - Cada visita arranca con el álbum vacío. "Volver a empezar" (última página) lo vacía sin recargar.

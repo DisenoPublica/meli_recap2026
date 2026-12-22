@@ -162,7 +162,7 @@ body.intro { background: #2a1c10; }
 body.intro #viewport { transition: none; }
 #bar, .corner { transition: opacity .8s ease; }
 #cam { position: absolute; left: 0; top: 0; width: 1632px; height: 918px; will-change: transform; }
-.intro { position: absolute; left: 0; top: 0; width: 1632px; height: 918px; z-index: 90; pointer-events: none; }
+div.intro { position: absolute; left: 0; top: 0; width: 1632px; height: 918px; z-index: 90; pointer-events: none; }
 .i-patch { position: absolute; left: 140px; top: 0; width: 720px; height: 918px; max-width: none; }
 .i-back { position: absolute; left: 210px; top: 0; width: 603px; height: 918px; overflow: hidden; transform-origin: 100% 50%; opacity: 0; will-change: transform; }
 .i-bphoto { position: absolute; left: -1310px; top: -700px; width: 3832px; height: 2318px; max-width: none; }
@@ -234,3 +234,41 @@ body:not(.ready) #bar, body:not(.ready) .corner { opacity: 0; transition: none; 
 .hot.arr { border-radius: 50%; }
 .tip > img { position: absolute; display: block; }
 .truck { will-change: transform; }
+
+/* ================= v18: papel en 3D y botones con sombra ================= */
+.fx-book { z-index: 55; }
+.hot.pillhalo, .hot.tab, .halo, .restart { animation: none; }
+/* botón: la sombra de atrás queda fija; la tapa sube al pasar el mouse y se hunde al apretar */
+.pbtn { position: absolute; z-index: 16; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 99px; -webkit-tap-highlight-color: transparent; }
+.pbtn[hidden] { display: none; }
+.pbtn i { position: absolute; border-radius: 99px; }
+.pbtn img { transition: transform .32s cubic-bezier(.3,1.7,.5,1); will-change: transform; }
+.pbtn:hover img { transform: translate(-1.5px, -2px); }
+.pbtn:active img { transform: translate(var(--px), var(--py)); transition-duration: .07s; transition-timing-function: ease-out; }
+.pbtn.arr { z-index: 26; }
+.pbtn:disabled { cursor: default; }
+.close { box-shadow: 3px 3px 0 #1a1a1a; transition: opacity .3s, transform .3s cubic-bezier(.3,1.7,.5,1), box-shadow .3s cubic-bezier(.3,1.7,.5,1); }
+.close.show:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #1a1a1a; }
+.close.show:active { transform: translate(3px, 3px); box-shadow: 0 0 0 #1a1a1a; transition-duration: .07s; }
+.close.gold { width: 28px; height: 28px; background: var(--yellow); z-index: 27; box-shadow: 3px 3px 0 #000; }
+.close.gold span::before, .close.gold span::after { background: var(--navy); width: 12px; margin-left: -6px; }
+.pill { box-shadow: 4px 4px 0 #1a1a1a; transition: transform .3s cubic-bezier(.3,1.7,.5,1), box-shadow .3s cubic-bezier(.3,1.7,.5,1); }
+.pill:hover { transform: translate(-1px, -2px); box-shadow: 5px 6px 0 #1a1a1a; }
+.pill:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #1a1a1a; transition-duration: .07s; }
+.corner { background: rgba(255,255,255,.82); box-shadow: 5px 5px 0 rgba(26,26,26,.9); transition: background .4s var(--ease-soft), transform .3s cubic-bezier(.3,1.7,.5,1), box-shadow .3s cubic-bezier(.3,1.7,.5,1); }
+.corner:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 rgba(26,26,26,.9); }
+.corner:active { transform: translate(5px, 5px); box-shadow: 0 0 0 rgba(26,26,26,.9); transition-duration: .07s; }
+.restart.small { transition: transform .3s cubic-bezier(.3,1.7,.5,1), box-shadow .3s cubic-bezier(.3,1.7,.5,1); }
+.restart.small:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #1a1a1a; transition-duration: .07s; }
+.i-skip { box-shadow: 4px 4px 0 rgba(0,0,0,.55); }
+.i-skip:active { transform: translate(4px, 4px); box-shadow: none; }
+.grp { transition: none; } .grp.off { filter: none; transform: none; }
+.trwrap { transform: none; transition: opacity .2s; }
+.restart.small { box-shadow: 4px 4px 0 #fff; } .restart.small:hover { box-shadow: 6px 6px 0 #fff; } .restart.small:active { box-shadow: 0 0 0 #fff; }
+.strip { opacity: 0; transition: opacity .35s; } .strip.show { opacity: 1; }
+/* moneda del trofeo */
+.coin { position: absolute; z-index: 6; perspective: 760px; pointer-events: none; }
+.cspin { position: absolute; inset: 0; transform-style: preserve-3d; }
+.cspin i { position: absolute; inset: 1.2%; border-radius: 50%; background: linear-gradient(115deg, #8a5a08, #e8b321 38%, #ffe88a 50%, #b67c10 66%, #7d4f06); backface-visibility: visible; }
+.page .cspin img { left: 0; top: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.page .cspin .cf { transform: translateZ(5.4px); } .page .cspin .cb { transform: rotateY(180deg) translateZ(5.4px); }

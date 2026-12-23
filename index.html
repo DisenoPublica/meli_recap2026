@@ -7,12 +7,12 @@
 <title>PR Recap 2026 · Álbum de figuritas</title>
 <meta name="description" content="PR Recap 2026 de Mercado Libre y Mercado Pago: un álbum de figuritas interactivo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23FFE600%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2730%27 text-anchor=%27middle%27 fill=%27%232D3277%27%3E26%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="assets/mesa-v23.webp" as="image" media="(pointer: fine)">
-<link rel="preload" href="assets/intro-mesa-v23.webp" as="image" media="(pointer: fine)">
-<link rel="preload" href="assets/intro-lejos-v23.webp" as="image" media="(pointer: fine)">
-<link rel="preload" href="assets/intro-rayos0-v23.webp" as="image" media="(pointer: fine)">
-<link rel="preload" href="assets/intro-rayos1-v23.webp" as="image" media="(pointer: fine)">
-<link rel="stylesheet" href="assets/styles.v23.css">
+<link rel="preload" href="assets/mesa-v24.webp" as="image" media="(pointer: fine)">
+<link rel="preload" href="assets/intro-mesa-v24.webp" as="image" media="(pointer: fine)">
+<link rel="preload" href="assets/intro-lejos-v24.webp" as="image" media="(pointer: fine)">
+<link rel="preload" href="assets/intro-rayos0-v24.webp" as="image" media="(pointer: fine)">
+<link rel="preload" href="assets/intro-rayos1-v24.webp" as="image" media="(pointer: fine)">
+<link rel="stylesheet" href="assets/styles.v24.css">
 </head>
 <body>
   <script>
@@ -35,7 +35,7 @@
     <div id="scene">
       <div id="cam">
       <img id="photo" alt="" aria-hidden="true">
-      <script>document.getElementById('photo').src = document.documentElement.classList.contains('phone') ? 'assets/mesa-cel-v23.webp' : 'assets/mesa-v23.webp';</script>
+      <script>document.getElementById('photo').src = document.documentElement.classList.contains('phone') ? 'assets/mesa-cel-v24.webp' : 'assets/mesa-v24.webp';</script>
       <div id="book">
         <div id="pages"></div>
         <div id="gutter" aria-hidden="true"></div>
@@ -54,7 +54,7 @@
   </div>
   <script>
     /* el celular baja imágenes más livianas; el resto es igual */
-    ['meta', document.documentElement.classList.contains('phone') ? 'imgs-cel' : 'imgs', 'fx', 'app'].forEach(function (n) { var s = document.createElement('script'); s.src = 'assets/' + n + '.v23.js'; s.async = false; document.body.appendChild(s); });
+    ['meta', document.documentElement.classList.contains('phone') ? 'imgs-cel' : 'imgs', 'fx', 'app'].forEach(function (n) { var s = document.createElement('script'); s.src = 'assets/' + n + '.v24.js'; s.async = false; document.body.appendChild(s); });
   </script>
 </body>
 </html>
